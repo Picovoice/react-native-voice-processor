@@ -14,7 +14,7 @@ import React
 import ios_voice_processor
 
 @objc(PvVoiceProcessor)
-class PvVoiceProcessor: RCTEventEmitter {
+public class PvVoiceProcessor: RCTEventEmitter {
 
     private let voiceProcessor = VoiceProcessor.instance
 
@@ -40,18 +40,18 @@ class PvVoiceProcessor: RCTEventEmitter {
         }))
     }
 
-    override func supportedEvents() -> [String]! {
+    public override func supportedEvents() -> [String]! {
         [
             frameEmitterKey,
             errorEmitterKey
         ]
     }
 
-    override static func requiresMainQueueSetup() -> Bool {
+    public override static func requiresMainQueueSetup() -> Bool {
         true
     }
 
-    @objc override func constantsToExport() -> [AnyHashable: Any] {
+    @objc public override func constantsToExport() -> [AnyHashable: Any] {
         [
             "FRAME_EMITTER_KEY": frameEmitterKey,
             "ERROR_EMITTER_KEY": errorEmitterKey

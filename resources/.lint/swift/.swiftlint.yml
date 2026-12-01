@@ -8,3 +8,4 @@ disabled_rules:
 excluded:
   - ${PWD}/**/Pods
   - ${PWD}/**/node_modules
+  - ${PWD}/**/build

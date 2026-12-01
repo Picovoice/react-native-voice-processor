@@ -33,7 +33,7 @@
     "prepack": "bob build",
     "build": "bob build",
     "example": "yarn --cwd example",
-    "bootstrap": "yarn example && yarn install && yarn example pods",
+    "bootstrap": "yarn example && yarn install",
     "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build"
   },
   "keywords": [
@@ -53,6 +53,7 @@
   },
   "homepage": "https://github.com/Picovoice/react-native-voice-processor#readme",
   "devDependencies": {
+    "@react-native/babel-preset": "0.88.0",
     "@react-native/eslint-config": "0.88.1",
     "@types/jest": "^29.5.14",
     "@types/react": "^19.2.0",
@@ -89,6 +90,7 @@
       "@react-native",
       "prettier"
     ],
+    "plugins": ["prettier"],
     "rules": {
       "prettier/prettier": [
         "error",
@@ -105,7 +107,8 @@
   "eslintIgnore": [
     "node_modules/",
     "lib/",
-    "test/"
+    "test/",
+    "**/build/"
   ],
   "prettier": {
     "quoteProps": "consistent",
