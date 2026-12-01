@@ -36,6 +36,7 @@ android/.signing/
 android/.idea/
 android/*.iml
 android/.settings
+android/build
 
 # iOS
 ios/*.xcodeproj/xcuserdata
@@ -47,6 +48,7 @@ ios/*.xcodeproj/xcuserdata
 *.xcworkspacedata
 project.xcworkspace/
 xcuserdata/
+ios/build
 
 # Misc
 .DS_Store
