@@ -26,11 +26,11 @@ jobs:
         node-version: [22.x, 24.x]
         include:
         - node-version: 22.x
-          gradle-version: 8.2
+          gradle-version: 9.4.1
           agp-version: 8.2.2
           java-version: 17
         - node-version: 24.x
-          gradle-version: 8.2
+          gradle-version: 9.4.1
           agp-version: 8.2.2
           java-version: 17
 
@@ -61,7 +61,7 @@ jobs:
       run: yarn bootstrap
 
     - name: Copy project files
-      if: ${{ (matrix.gradle-version == '8.2') || (matrix.gradle-version == '6.5')}}
+      if: ${{ (matrix.gradle-version == '8.2') || (matrix.gradle-version == '9.4.1')}}
       run: sh copy.sh
       working-directory: resources/.test/gradle_${{ matrix.gradle-version }}
 
@@ -97,7 +97,7 @@ jobs:
         version: 1.14.3
 
     - name: Install dependencies
-      run: yarn bootstrap && yarn ios-install
+      run: yarn bootstrap && yarn example ios-install
 
     - name: Build bundle
       run: yarn example ios-bundle
