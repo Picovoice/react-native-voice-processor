@@ -184,6 +184,8 @@ strdup
 struct
 sttdemo
 sublist
+Subview
+Subviews
 suppressionfilter
 suppressionxpathfilter
 supression
@@ -210,6 +212,7 @@ webfonts
 webvp
 werror
 xcframework
+xcframeworks
 xcodeproj
 xcrun
 xcscheme
@@ -218,3 +221,4 @@ xcshareddata
 xcworkspace
 xpresso
 soloader
+swiftpm

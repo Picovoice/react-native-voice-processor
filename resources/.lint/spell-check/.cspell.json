@@ -23,6 +23,7 @@
     "**/*.so",
     "**/*.wasm",
     "**/*.wav",
+    "**/*.sh",
 
     // android & java
     "**/AndroidManifest.xml",
@@ -38,6 +39,7 @@
     "**/*.pbxproj",
     "**/*.xcscheme",
     "**/*.m",
+    "**/*.patch",
 
     // java
     "**/build.gradle",
