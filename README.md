@@ -38,13 +38,12 @@ data to the user via listeners.
 - [Android SDK](https://developer.android.com/about/versions/12/setup-sdk) (21+)
 - [JDK](https://www.oracle.com/java/technologies/downloads/) (8+)
 - [Xcode](https://developer.apple.com/xcode/) (11+)
-- [CocoaPods](https://cocoapods.org/)
 
 ## Compatibility
 
-- React Native 0.68.7+
+- React Native 0.88.1+
 - Android 5.0+ (API 21+)
-- iOS 13.0+
+- iOS 15.1+
 
 ## Installation
 
