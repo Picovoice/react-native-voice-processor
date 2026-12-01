@@ -52,7 +52,7 @@ jobs:
         node-version: '22'
 
     - name: Pre-build dependencies
-      run: yarn install
+      run: yarn install && yarn ios-install
 
     - name: Build tests
       run: detox build --configuration ios.sim.release
