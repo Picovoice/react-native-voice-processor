@@ -97,7 +97,7 @@ jobs:
         version: 1.14.3
 
     - name: Install dependencies
-      run: yarn bootstrap
+      run: yarn bootstrap && yarn ios-install
 
     - name: Build bundle
       run: yarn example ios-bundle
