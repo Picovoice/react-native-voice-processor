@@ -76,11 +76,3 @@ dependencies {
   implementation "com.facebook.react:react-native"
   implementation 'ai.picovoice:android-voice-processor:1.0.2'
 }
-
-if (isNewArchitectureEnabled()) {
-  react {
-    jsRootDir = file("../src/")
-    libraryName = "VoiceProcessor"
-    codegenJavaPackageName = "ai.picovoice.reactnative.voiceprocessor"
-  }
-}
