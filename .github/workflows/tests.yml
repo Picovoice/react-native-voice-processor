@@ -31,6 +31,10 @@ jobs:
       with:
         node-version: '22'
 
+    - name: Build Local tarball
+      run: yarn pkg
+      working-directory: .
+
     - name: Pre-build dependencies
       run: yarn install
 
@@ -50,6 +54,10 @@ jobs:
     - uses: actions/setup-node@v7
       with:
         node-version: '22'
+
+    - name: Build Local tarball
+      run: yarn pkg
+      working-directory: .
 
     - name: Pre-build dependencies
       run: yarn install && yarn ios-install

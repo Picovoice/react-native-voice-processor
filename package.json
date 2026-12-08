@@ -13,8 +13,11 @@
     "android",
     "ios",
     "*.podspec",
+    "Package.swift",
     "!lib/typescript/example",
-    "!ios/build",
+    "!ios/**/xcuserdata",
+    "!ios/**/xcuserdata/**",
+    "!ios/**/build",
     "!android/build",
     "!android/gradle",
     "!android/gradlew",
@@ -34,7 +37,8 @@
     "build": "bob build",
     "example": "yarn --cwd example",
     "bootstrap": "yarn example && yarn install",
-    "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build"
+    "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build",
+    "pkg": "cd pkg && npm pack .. && cd .."
   },
   "keywords": [
     "react-native",
@@ -53,8 +57,8 @@
   },
   "homepage": "https://github.com/Picovoice/react-native-voice-processor#readme",
   "devDependencies": {
-    "@react-native/babel-preset": "0.88.0",
-    "@react-native/eslint-config": "0.88.1",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/eslint-config": "0.88.2",
     "@types/jest": "^29.5.14",
     "@types/react": "^19.2.0",
     "del-cli": "^5.0.0",
@@ -65,7 +69,7 @@
     "pod-install": "^0.3.0",
     "prettier": "2.8.8",
     "react": "19.3.0",
-    "react-native": "0.88.1",
+    "react-native": "0.88.2",
     "react-native-builder-bob": "^0.44.1",
     "typescript": "^5.9.3"
   },

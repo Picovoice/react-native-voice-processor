@@ -57,6 +57,9 @@ jobs:
       run: echo agpVersion="${{ matrix.agp-version }}" >> local.properties
       working-directory: example/android
 
+    - name: Build Local tarball
+      run: yarn pkg
+
     - name: Install dependencies
       run: yarn bootstrap
 
@@ -91,10 +94,8 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
 
-    - name: Setup Cocoapods 1.14.3
-      uses: maxim-lobanov/setup-cocoapods@v1
-      with:
-        version: 1.14.3
+    - name: Build Local tarball
+      run: yarn pkg
 
     - name: Install dependencies
       run: yarn bootstrap && yarn example ios-install

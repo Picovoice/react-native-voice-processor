@@ -12,7 +12,7 @@
     "postinstall": "patch-package"
   },
   "dependencies": {
-    "@picovoice/react-native-voice-processor": "../",
+    "@picovoice/react-native-voice-processor": "../pkg/picovoice-react-native-voice-processor-1.2.4.tgz",
     "react": "19.3.0",
     "react-native": "0.88.1",
     "react-native-svg": "^15.15.0"
