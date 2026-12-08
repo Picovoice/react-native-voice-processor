@@ -1391,9 +1391,9 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@picovoice/react-native-voice-processor@file:../../pkg/picovoice-react-native-voice-processor-1.2.4.tgz":
+"@picovoice/react-native-voice-processor@../../pkg/picovoice-react-native-voice-processor-1.2.4.tgz":
   version "1.2.4"
-  resolved "file:../../pkg/picovoice-react-native-voice-processor-1.2.4.tgz#209b03384357fcb6d1c96491dcdf2350841fa225"
+  resolved "../../pkg/picovoice-react-native-voice-processor-1.2.4.tgz#4b24cb514a5dfbf1f937b10198b6fdf787049621"
 
 "@react-native-community/cli-clean@20.0.0":
   version "20.0.0"
