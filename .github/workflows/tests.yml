@@ -35,6 +35,12 @@ jobs:
       run: yarn && yarn pkg
       working-directory: .
 
+    - name: Remove old package
+      run: yarn remove @picovoice/react-native-voice-processor
+
+    - name: Add new local package
+      run: yarn add ../../pkg/picovoice-react-native-voice-processor-1.2.4.tgz
+
     - name: Pre-build dependencies
       run: yarn install
 
@@ -58,6 +64,12 @@ jobs:
     - name: Build Local tarball
       run: yarn && yarn pkg
       working-directory: .
+
+    - name: Remove old package
+      run: yarn remove @picovoice/react-native-voice-processor
+
+    - name: Add new local package
+      run: yarn add ../../pkg/picovoice-react-native-voice-processor-1.2.4.tgz
 
     - name: Pre-build dependencies
       run: yarn install && yarn ios-install
