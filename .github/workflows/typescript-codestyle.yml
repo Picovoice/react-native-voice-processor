@@ -35,5 +35,8 @@ jobs:
     - name: Pre-build dependencies
       run: npm install yarn
 
+    - name: Build Local tarball
+      run: yarn && yarn pkg
+
     - name: Run Binding Linter
       run: yarn bootstrap && yarn lint
