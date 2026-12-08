@@ -58,7 +58,7 @@ jobs:
       working-directory: example/android
 
     - name: Build Local tarball
-      run: yarn pkg
+      run: yarn && yarn pkg
 
     - name: Install dependencies
       run: yarn bootstrap
@@ -95,7 +95,7 @@ jobs:
         node-version: ${{ matrix.node-version }}
 
     - name: Build Local tarball
-      run: yarn pkg
+      run: yarn && yarn pkg
 
     - name: Install dependencies
       run: yarn bootstrap && yarn example ios-install
