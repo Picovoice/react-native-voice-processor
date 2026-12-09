@@ -1,0 +1,26 @@
+diff --git a/node_modules/react-native-svg/Package.swift b/node_modules/react-native-svg/Package.swift
+index 5f0b706..0a5b138 100644
+--- a/node_modules/react-native-svg/Package.swift
++++ b/node_modules/react-native-svg/Package.swift
+@@ -63,14 +63,16 @@ let package = Package(
+             ],
+             path: ".",
+             exclude: [
++                "android",
++                "windows",
+                 "apple/RNSVG.xcodeproj",
+                 "apple/RNSVGUIKit.macos.mm",
+                 "apple/Text/RNSVGTopAlignedLabel.macos.mm",
+-            ] + metalKernels,
+-            sources: ["apple", "common/cpp"],
+-            resources: metalKernelNames.map {
+-                .copy("apple/Filters/MetalCI/\($0).iphoneos.metallib")
+-            },
++            ] + metalKernels.filter { !$0.hasSuffix(".iphoneos.metallib") },
++            resources: [
++                .copy("apple/Filters/MetalCI/RNSVGArithmeticFilter.iphoneos.metallib"),
++                .copy("apple/Filters/MetalCI/RNSVGCompositeXor.iphoneos.metallib"),
++            ],
+             publicHeadersPath: "apple",
+             cSettings: defines.map { .define($0, to: $1) }
+                 + headerSearchPaths.map { .headerSearchPath($0) },

@@ -23,18 +23,14 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [22.x, 24.x]
         include:
-        - node-version: 18.x
-          gradle-version: 8.2
-          agp-version: 8.2.2
-          java-version: 17
-        - node-version: 20.x
-          gradle-version: 8.2
-          agp-version: 8.2.2
-          java-version: 17
         - node-version: 22.x
-          gradle-version: 8.2
+          gradle-version: 9.4.1
+          agp-version: 8.2.2
+          java-version: 17
+        - node-version: 24.x
+          gradle-version: 9.4.1
           agp-version: 8.2.2
           java-version: 17
 
@@ -61,11 +57,22 @@ jobs:
       run: echo agpVersion="${{ matrix.agp-version }}" >> local.properties
       working-directory: example/android
 
+    - name: Build Local tarball
+      run: yarn && yarn pkg
+
+    - name: Remove old package
+      run: yarn remove @picovoice/react-native-voice-processor
+      working-directory: example
+
+    - name: Add new local package
+      run: yarn add ../pkg/picovoice-react-native-voice-processor-1.2.4.tgz
+      working-directory: example
+
     - name: Install dependencies
       run: yarn bootstrap
 
     - name: Copy project files
-      if: ${{ (matrix.gradle-version == '8.2') || (matrix.gradle-version == '6.5')}}
+      if: ${{ (matrix.gradle-version == '8.2') || (matrix.gradle-version == '9.4.1')}}
       run: sh copy.sh
       working-directory: resources/.test/gradle_${{ matrix.gradle-version }}
 
@@ -85,7 +92,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: [22.x, 24.x]
 
     steps:
     - uses: actions/checkout@v3
@@ -95,13 +102,19 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
 
-    - name: Setup Cocoapods 1.14.3
-      uses: maxim-lobanov/setup-cocoapods@v1
-      with:
-        version: 1.14.3
+    - name: Build Local tarball
+      run: yarn && yarn pkg
+
+    - name: Remove old package
+      run: yarn remove @picovoice/react-native-voice-processor
+      working-directory: example
+
+    - name: Add new local package
+      run: yarn add ../pkg/picovoice-react-native-voice-processor-1.2.4.tgz
+      working-directory: example
 
     - name: Install dependencies
-      run: yarn bootstrap
+      run: yarn bootstrap && yarn example ios-install
 
     - name: Build bundle
       run: yarn example ios-bundle

@@ -1,5 +1,5 @@
 //
-// Copyright 2020-2023 Picovoice Inc.
+// Copyright 2020-2026 Picovoice Inc.
 //
 // You may not use this file except in compliance with the license. A copy of the license is located in the "LICENSE"
 // file accompanying this source.
@@ -40,7 +40,7 @@ class VoiceProcessor {
     this._eventEmitter = new NativeEventEmitter(NativeModules.PvVoiceProcessor);
     this._eventEmitter.addListener(
       NativeModules.PvVoiceProcessor.FRAME_EMITTER_KEY,
-      async (frame: number[]) => {
+      async (frame: any) => {
         this._frameListeners.forEach(
           (listener: VoiceProcessorFrameListener) => {
             listener(frame);
@@ -51,7 +51,7 @@ class VoiceProcessor {
 
     this._eventEmitter.addListener(
       NativeModules.PvVoiceProcessor.ERROR_EMITTER_KEY,
-      async (error: string) => {
+      async (error: any) => {
         let voiceProcessorError = new VoiceProcessorError(error);
         this._errorListeners.forEach(
           (listener: VoiceProcessorErrorListener) => {
