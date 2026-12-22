@@ -27,6 +27,20 @@ jobs:
     steps:
     - uses: actions/checkout@v3
 
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '22'
+
+    - name: Build Local tarball
+      run: yarn && yarn pkg
+      working-directory: .
+
+    - name: Remove old package
+      run: yarn remove @picovoice/react-native-voice-processor
+
+    - name: Add new local package
+      run: yarn add ../../pkg/picovoice-react-native-voice-processor-1.2.4.tgz
+
     - name: Pre-build dependencies
       run: yarn install
 
@@ -43,12 +57,22 @@ jobs:
     steps:
     - uses: actions/checkout@v3
 
-    - name: Pre-build dependencies
-      run: yarn install
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '22'
 
-    - name: Cocoapods install
-      working-directory: test/VoiceProcessorTestApp/ios
-      run: pod install
+    - name: Build Local tarball
+      run: yarn && yarn pkg
+      working-directory: .
+
+    - name: Remove old package
+      run: yarn remove @picovoice/react-native-voice-processor
+
+    - name: Add new local package
+      run: yarn add ../../pkg/picovoice-react-native-voice-processor-1.2.4.tgz
+
+    - name: Pre-build dependencies
+      run: yarn install && yarn ios-install
 
     - name: Build tests
       run: detox build --configuration ios.sim.release

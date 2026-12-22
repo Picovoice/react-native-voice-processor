@@ -1,0 +1,15 @@
+{
+  "originHash" : "739e7953a6640081706a3baaaf5c37495760a3d96f26d7f1bb5107ea71bc1e4e",
+  "pins" : [
+    {
+      "identity" : "ios-voice-processor",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Picovoice/ios-voice-processor.git",
+      "state" : {
+        "revision" : "083c02aed9a890400d647fd357f8a505bf672f58",
+        "version" : "1.2.0"
+      }
+    }
+  ],
+  "version" : 3
+}

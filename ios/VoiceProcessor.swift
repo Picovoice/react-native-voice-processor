@@ -1,5 +1,5 @@
 //
-// Copyright 2020-2024 Picovoice Inc.
+// Copyright 2020-2026 Picovoice Inc.
 //
 // You may not use this file except in compliance with the license. A copy of the license is located in the "LICENSE"
 // file accompanying this source.
@@ -10,11 +10,11 @@
 //
 
 import AVFoundation
-
+import React
 import ios_voice_processor
 
 @objc(PvVoiceProcessor)
-class PvVoiceProcessor: RCTEventEmitter {
+public class PvVoiceProcessor: RCTEventEmitter {
 
     private let voiceProcessor = VoiceProcessor.instance
 
@@ -40,18 +40,18 @@ class PvVoiceProcessor: RCTEventEmitter {
         }))
     }
 
-    override func supportedEvents() -> [String]! {
+    public override func supportedEvents() -> [String]! {
         [
             frameEmitterKey,
             errorEmitterKey
         ]
     }
 
-    override static func requiresMainQueueSetup() -> Bool {
+    public override static func requiresMainQueueSetup() -> Bool {
         true
     }
 
-    @objc override func constantsToExport() -> [AnyHashable: Any] {
+    @objc public override func constantsToExport() -> [AnyHashable: Any] {
         [
             "FRAME_EMITTER_KEY": frameEmitterKey,
             "ERROR_EMITTER_KEY": errorEmitterKey
